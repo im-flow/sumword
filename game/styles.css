@@ -1,0 +1,260 @@
+/* SUMWORD styles — one file, no network, no external fonts.
+   Built to read at a glance when shrunk: big target, big tiles, one clear
+   feedback line. Warm paper background, dark ink, indigo tiles. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f7f3ea;
+  color: #1c1917;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 20px 16px;
+  min-height: 100vh;
+}
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 8px 4px;
+  border-bottom: 3px solid #1c1917;
+  margin-bottom: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.top-stat {
+  font-size: 16px;
+  color: #57534e;
+}
+.top-stat strong { color: #1c1917; }
+
+/* ---- panels ---- */
+.panel { padding: 8px 4px; }
+.game-title {
+  font-size: 48px;
+  line-height: 1;
+  margin: 4px 0 2px;
+  letter-spacing: 4px;
+}
+.tagline {
+  font-size: 20px;
+  margin: 0 0 10px;
+  color: #44403c;
+}
+.twist {
+  background: #fffbeb;
+  border: 3px solid #b45309;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+}
+.twist h2, .rules h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.twist p { font-size: 17px; line-height: 1.4; margin: 4px 0; }
+.example { font-size: 18px; }
+.rules ol {
+  font-size: 16px;
+  line-height: 1.42;
+  margin: 4px 0 8px;
+  padding-left: 22px;
+}
+.rules p { font-size: 16px; line-height: 1.42; }
+.foot {
+  font-size: 15px;
+  color: #78716c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---- target ---- */
+.target-box {
+  background: #1c1917;
+  color: #fafaf9;
+  border-radius: 14px;
+  text-align: center;
+  padding: 14px 12px 16px;
+  margin-bottom: 20px;
+}
+.target-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  letter-spacing: 6px;
+  color: #fbbf24;
+}
+.target-number {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  margin: 2px 0;
+}
+.target-sub { font-size: 18px; color: #d6d3d1; }
+
+/* ---- rack tiles ---- */
+.rack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.tile, .built-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  border: 3px solid #312e81;
+  background: #4338ca;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+  padding: 0;
+}
+.tile:hover:not(:disabled) { background: #4f46e5; transform: translateY(-2px); }
+.tile.used {
+  opacity: 0.25;
+  cursor: default;
+  transform: none;
+}
+.tile-letter { font-size: 36px; font-weight: 900; line-height: 1; }
+.tile-value { font-size: 15px; color: #c7d2fe; margin-top: 2px; }
+
+/* ---- built word + total ---- */
+.built-area {
+  min-height: 118px;
+  background: #fff;
+  border: 3px solid #d6d3d1;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.built-empty {
+  font-size: 22px;
+  color: #a8a29e;
+  padding: 28px 0;
+}
+.built-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.built-tile {
+  background: #b45309;
+  border-color: #92400e;
+  cursor: pointer;
+  width: 64px;
+  height: 64px;
+}
+.built-tile .tile-value { color: #fde68a; }
+.total-line { font-size: 24px; font-family: Arial, Helvetica, sans-serif; }
+.total-number { font-size: 40px; font-weight: 900; }
+.total-exact { color: #15803d; }
+.total-high { color: #b91c1c; }
+.total-low { color: #b45309; }
+.total-target { color: #78716c; font-size: 20px; }
+
+/* ---- feedback ---- */
+.feedback {
+  font-size: 22px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.fb-info { background: #e7e5e4; color: #44403c; }
+.fb-low { background: #fef3c7; color: #92400e; }
+.fb-high { background: #fee2e2; color: #991b1b; }
+.fb-exact { background: #dcfce7; color: #166534; font-weight: 700; }
+.fb-notword { background: #fee2e2; color: #991b1b; }
+
+/* ---- buttons ---- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.btn {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 3px solid #1c1917;
+  background: #fff;
+  color: #1c1917;
+  cursor: pointer;
+}
+.btn:hover { background: #f5f5f4; }
+.btn-primary {
+  background: #15803d;
+  border-color: #166534;
+  color: #fff;
+}
+.btn-primary:hover { background: #16a34a; }
+.btn-quiet { border-color: #a8a29e; color: #78716c; }
+.btn-big { font-size: 22px; padding: 12px 26px; display: block; margin: 10px auto 6px; }
+.meta-line {
+  display: flex;
+  justify-content: space-between;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  color: #57534e;
+}
+.time-urgent { color: #b91c1c; font-weight: 900; }
+
+/* ---- round end / final ---- */
+.result-title { font-size: 44px; margin: 10px 0 6px; text-align: center; }
+.result-word { font-size: 40px; text-align: center; margin: 6px 0; font-weight: 900; }
+.result-sum { color: #15803d; }
+.result-points { font-size: 32px; text-align: center; color: #15803d; font-weight: 900; margin: 4px 0 12px; }
+.result-miss { font-size: 24px; text-align: center; color: #991b1b; }
+.breakdown {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 12px;
+  max-width: 420px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+}
+.breakdown li { border-bottom: 1px solid #e7e5e4; padding: 4px 0; }
+.score-line { text-align: center; font-size: 22px; font-family: Arial, Helvetica, sans-serif; }
+.final-score { font-size: 96px; font-weight: 900; text-align: center; line-height: 1; margin: 8px 0 4px; color: #4338ca; }
+.final-sub { font-size: 24px; text-align: center; margin: 0 0 14px; }
+.best-word { font-size: 22px; text-align: center; }
+.history {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 14px;
+  max-width: 460px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 1.7;
+}
+.history li { border-bottom: 1px solid #e7e5e4; padding: 3px 0; }
+.verdict { font-size: 22px; text-align: center; font-style: italic; }
